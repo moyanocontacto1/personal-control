@@ -7,7 +7,7 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #a38718 0%, #65590ea8 100%);
     min-height: 100vh;
     padding: 20px 15px;
     color: #333;
@@ -400,3 +400,46 @@ body {
     font-size: 16px;
     opacity: 0.9;
 }
+
+/*this is new*/
+.tapa-item{
+    .tapa-item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px;
+    margin:5px 0;
+    background:#f2f2f2;
+    color:black;
+    font-size:16px;
+
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.modal-content{
+    background:white;
+    padding:20px;
+    margin:100px auto;
+    width:300px;
+    border-radius:10px;
+}
+}
+.tapa-item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px;
+    margin:5px 0;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.preparacion { color:red; }
+.entregado { color:green; }

@@ -20,6 +20,11 @@ document.addEventListener('DOMContentLoaded', function() {
     init();
 });
 
+document.addEventListener('DOMContentLoaded', function() {
+    renderTapas();        // renderiza tapas
+    showView('tapas');    // abre directamente la vista de tapas
+});
+
 function init() {
     renderCategories();
     populateCategorySelect();
@@ -28,25 +33,28 @@ function init() {
 
 function showView(view) {
     currentView = view;
-    
+
     // Actualizar botones activos
-    document.querySelectorAll('.view-toggle button').forEach(btn => {
-        btn.classList.remove('active');
-    });
+    document.querySelectorAll('.view-toggle button').forEach(btn => btn.classList.remove('active'));
+    // marcar el botón activo
     event.target.classList.add('active');
 
     // Ocultar todas las vistas
-    document.getElementById('categoriesView').classList.remove('active');
-    document.getElementById('productsView').classList.remove('active');
-    document.getElementById('allProductsView').classList.remove('active');
+    document.getElementById('categoriesView').style.display = 'none';
+    document.getElementById('productsView').style.display = 'none';
+    document.getElementById('allProductsView').style.display = 'none';
+    document.getElementById('soloBar').style.display = 'none';
 
     // Mostrar vista seleccionada
-    if (view === 'categories') {
-        document.getElementById('categoriesView').classList.add('active');
+    if(view === 'categories') {
+        document.getElementById('categoriesView').style.display = 'block';
         renderCategories();
-    } else if (view === 'all') {
-        document.getElementById('allProductsView').classList.add('active');
+    } else if(view === 'all') {
+        document.getElementById('allProductsView').style.display = 'block';
         renderAllProducts();
+    } else if(view === 'tapas') {
+        document.getElementById('soloBar').style.display = 'block';
+         renderTapas(); 
     }
 }
 
@@ -180,19 +188,46 @@ function setupImageUpload() {
     });
 }
 
-function openAddModal() {
-    editingProductId = null;
-    document.getElementById('modalTitle').textContent = 'Añadir Producto';
-    document.getElementById('productForm').reset();
-    document.getElementById('imagePreview').style.display = 'none';
-    document.getElementById('uploadText').textContent = '📷 Toca para subir imagen';
-    document.getElementById('deleteButtonContainer').style.display = 'none';
-    
-    if (currentCategory) {
-        document.getElementById('productCategory').value = currentCategory;
+function openTapaModal(){
+    document.getElementById("productModalTapa").style.display = "block";
+}
+
+function closeTapaModal(){
+    document.getElementById("productModalTapa").style.display = "none";
+}
+
+function saveTapa(event){
+    event.preventDefault();
+
+    const name = document.getElementById("tapaName").value;
+
+    const tapa = document.createElement("div");
+    tapa.className = "tapa-item preparacion";
+
+    const text = document.createElement("span");
+    text.textContent = name + " - tapa en preparación";
+
+    const button = document.createElement("button");
+    button.textContent = "Entregado";
+
+    button.onclick = function(){
+
+        text.textContent = name + " - Entregado";
+        tapa.classList.remove("preparacion");
+        tapa.classList.add("entregado");
+
+        setTimeout(() => {
+            tapa.remove();
+        }, 1000);
     }
-    
-    document.getElementById('productModal').classList.add('active');
+
+    tapa.appendChild(text);
+    tapa.appendChild(button);
+
+    document.getElementById("tapasList").appendChild(tapa);
+
+    document.getElementById("tapaForm").reset();
+    closeTapaModal();
 }
 
 function editProduct(productId) {
@@ -303,4 +338,136 @@ function deleteProduct() {
 
 function saveToLocalStorage() {
     localStorage.setItem('despensaProducts', JSON.stringify(products));
+}
+function saveTapa(event){
+    event.preventDefault();
+
+    const name = document.getElementById("tapaName").value;
+
+    const tapa = document.createElement("div");
+    tapa.className = "tapa-item preparacion";
+
+    const text = document.createElement("span");
+    text.textContent = name + " - En preparación";
+
+    const button = document.createElement("button");
+    button.textContent = "Entregado";
+
+    button.onclick = function(){
+
+        text.textContent = name + " - Entregado";
+        tapa.classList.remove("preparacion");
+        tapa.classList.add("entregado");
+
+        setTimeout(() => {
+            tapa.remove();
+        }, 1000);
+    }
+
+    tapa.appendChild(text);
+    tapa.appendChild(button);
+
+    document.getElementById("tapasList").appendChild(tapa);
+
+    document.getElementById("tapaForm").reset();
+    closeModal();
+}
+
+// Guardar tapas
+let tapas = JSON.parse(localStorage.getItem('tapasList')) || [];
+
+// Renderizar tapas desde localStorage
+function renderTapas() {
+    const list = document.getElementById("tapasList");
+    list.innerHTML = '';
+
+    tapas.forEach((tapa, index) => {
+        const tapaDiv = document.createElement("div");
+        tapaDiv.className = "tapa-item preparacion";
+
+        const text = document.createElement("span");
+        text.textContent = tapa.name + " - En preparación";
+
+        const button = document.createElement("button");
+        button.textContent = "Entregado";
+
+        button.onclick = function(){
+            // Cambiar estado a entregado
+            text.textContent = tapa.name + " - Entregado";
+            tapaDiv.classList.remove("preparacion");
+            tapaDiv.classList.add("entregado");
+
+            // Quitar de localStorage después de 1 segundo
+            setTimeout(() => {
+                tapaDiv.remove();
+                tapas.splice(index, 1);
+                saveTapas();
+            }, 1000);
+        }
+
+        tapaDiv.appendChild(text);
+        tapaDiv.appendChild(button);
+
+        list.appendChild(tapaDiv);
+    });
+}
+
+// Guardar en localStorage
+function saveTapas() {
+    localStorage.setItem('tapasList', JSON.stringify(tapas));
+}
+
+// Abrir modal
+function openTapaModal(){
+    document.getElementById("productModalTapa").style.display = "block";
+}
+
+// Cerrar modal
+function closeTapaModal(){
+    document.getElementById("productModalTapa").style.display = "none";
+}
+
+// Guardar nueva tapa
+function saveTapa(event){
+    event.preventDefault();
+
+    const name = document.getElementById("productName").value;
+    if(!name) return;
+
+    const newTapa = { name };
+
+    tapas.push(newTapa);
+    saveTapas();
+    renderTapas();
+
+    document.getElementById("productForm").reset();
+    closeTapaModal();
+}
+
+// Ejecutar al cargar la página
+document.addEventListener("DOMContentLoaded", function() {
+    renderTapas();
+});
+
+function saveTapa(event){
+    event.preventDefault();
+
+    const name = document.getElementById("tapaName").value; // usar el input correcto
+    if(!name) return;
+
+    // Crear nueva tapa
+    const newTapa = { name };
+    tapas.push(newTapa);
+
+    // Guardar en localStorage
+    saveTapas();
+
+    // Renderizar tapas en la lista
+    renderTapas();
+
+    // Limpiar el formulario de tapas
+    document.getElementById("tapaForm").reset();
+
+    // Cerrar modal de tapas
+    closeTapaModal();
 }

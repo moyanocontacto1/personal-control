@@ -11,18 +11,21 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <header>
     <div class="header">
-        <h1>🛒 Mi Despensa</h1>
-        <p>Gestiona tus compras semanales</p>
+        <h1>MESON BAR</h1>
     </div>
+    </header>
+<main>
+   <div class="view-toggle">
+    <button class="active" onclick="showView('tapas')">Tapas</button>
+    <button style="display: none;" onclick="showView('categories')">Categorías</button>
+    <button style="display: none;" onclick="showView('all')">Todos los productos</button>
+</div>
 
-    <div class="view-toggle">
-        <button class="active" onclick="showView('categories')">Categorías</button>
-        <button onclick="showView('all')">Todos los productos</button>
-    </div>
 
     <!-- Vista de Categorías -->
-    <div id="categoriesView" class="categories-view active">
+    <div id="categoriesView" class="categories-view" style="display: none;">
         <div class="categories" id="categoriesGrid"></div>
     </div>
 
@@ -97,6 +100,35 @@
         </div>
     </div>
 
+  <section id="soloBar" style="display: none;">
+
+    <!-- Botón Añadir tapa -->
+    <button class="add-buttonTapa" onclick="openTapaModal()">+</button>
+
+    <!-- Lista de tapas -->
+    <div id="tapasList"></div>
+
+    <!-- Modal Añadir Tapa -->
+    <div class="modal" id="productModalTapa">
+        <div class="modal-content">
+            <div class="modal-header">Añadir Tapa</div>
+
+           <form id="tapaForm" onsubmit="saveTapa(event)">
+    <div class="form-group">
+        <label>Nombre de tapa</label>
+        <input type="text" id="tapaName" required placeholder="Ej: Rejos">
+    </div>
+
+    <button type="submit">Guardar</button>
+    <button type="button" onclick="closeTapaModal()">Cancelar</button>
+</form>
+
+        </div>
+    </div>
+
+</section>
+</main>
+    
     <script src="app.js"></script>
 </body>
 </html>
